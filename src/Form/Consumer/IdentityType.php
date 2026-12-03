@@ -11,11 +11,15 @@ use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\GreaterThan;
 use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\LessThanOrEqual;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Regex;
 
 class IdentityType extends AbstractType
 {
+    /** Same pattern as the API: letters of any alphabet, then letters, apostrophes, spaces and hyphens. */
+    private const NAME_PATTERN = '/^\p{L}[\p{L}\'’ -]*$/u';
+
     /**
      * @param FormBuilderInterface<Identity> $builder
      */
@@ -48,7 +52,7 @@ class IdentityType extends AbstractType
                         maxMessage: 'form.firstname.max_length',
                     ),
                     new Regex(
-                        pattern: '/^[a-zA-Z-ëêéèâàäôïîç ]+$/',
+                        pattern: self::NAME_PATTERN,
                         message: 'form.firstname.invalid',
                     ),
                 ],
@@ -67,7 +71,7 @@ class IdentityType extends AbstractType
                         maxMessage: 'form.lastname.max_length',
                     ),
                     new Regex(
-                        pattern: '/^[a-zA-Z-ëêéèâàäôïîç ]+$/',
+                        pattern: self::NAME_PATTERN,
                         message: 'form.lastname.invalid',
                     ),
                 ],
@@ -83,12 +87,19 @@ class IdentityType extends AbstractType
                         value: new \DateTimeImmutable('1900-01-01'),
                         message: 'form.birthdate.invalid',
                     ),
+                    new LessThanOrEqual(
+                        value: 'today',
+                        message: 'form.birthdate.future',
+                    ),
                 ],
             ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults(['data_class' => Identity::class]);
+        $resolver->setDefaults([
+            'data_class' => Identity::class,
+            'csrf_protection' => true,
+        ]);
     }
 }

@@ -58,10 +58,12 @@ class RegistrationType extends AbstractType
                     new NotBlank(message: 'form.password.required'),
                     new Length(
                         min: 12,
+                        max: 64,
                         minMessage: 'form.password.length_min',
+                        maxMessage: 'form.password.length_max',
                     ),
                     new Regex(
-                        pattern: '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&^#])[A-Za-z\d@$!%*?&^#]{12,}$/',
+                        pattern: '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d])[\x21-\x7E]+\z/',
                         message: 'form.password.valid',
                     ),
                 ],

@@ -10,7 +10,7 @@ use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use Symfony\Component\Validator\Constraints\Country;
+use Symfony\Component\Validator\Constraints\EqualTo;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Regex;
@@ -89,10 +89,12 @@ class AddressType extends AbstractType
                 'label' => 'form.user.country',
                 'translation_domain' => 'form',
                 'choice_translation_locale' => 'fr',
-                'preferred_choices' => ['FR'],
+                'choices' => ['France' => 'FR'],
+                'data' => 'FR',
+                'disabled' => true,
                 'constraints' => [
                     new NotBlank(message: 'form.country.required'),
-                    new Country(message: 'form.country.invalid'),
+                    new EqualTo(value: 'FR', message: 'form.country.invalid'),
                 ],
             ])
             ->add('phoneNumber', TelType::class, [
@@ -102,8 +104,10 @@ class AddressType extends AbstractType
                 'empty_data' => null,
                 'attr' => [
                     'autocomplete' => 'tel',
-                    'inputmode' => 'tel',
+                    'inputmode' => 'numeric',
                     'maxlength' => 10,
+                    'placeholder' => '0612345678',
+                    'oninput' => "this.value = this.value.replace(/[^0-9]/g, '');",
                 ],
                 'constraints' => [
                     new Length(
@@ -137,6 +141,7 @@ class AddressType extends AbstractType
     {
         $resolver->setDefaults([
             'data_class' => Address::class,
+            'csrf_protection' => true,
         ]);
     }
 }

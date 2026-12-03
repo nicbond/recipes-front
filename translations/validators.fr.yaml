@@ -4,8 +4,9 @@ form:
     invalid: "L'adresse email saisie n'est pas valide."
   password:
     required: "Veuillez saisir un mot de passe."
-    valid: "Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial."
+    valid: "Le mot de passe doit contenir au moins une majuscule, une minuscule, un chiffre et un caractère spécial. Les lettres accentuées et les espaces ne sont pas autorisés."
     length_min: "Le mot de passe doit contenir au moins {{ limit }} caractères."
+    length_max: "Le mot de passe ne peut pas dépasser {{ limit }} caractères."
   password_confirmation:
     required: "Veuillez confirmer votre mot de passe."
     mismatch: "Les deux mots de passe ne correspondent pas."
@@ -22,6 +23,7 @@ form:
   birthdate:
     required: "Veuillez saisir votre date de naissance."
     invalid: "Votre date de naissance doit être postérieure au 01/01/1900."
+    future: "Votre date de naissance ne peut pas être dans le futur."
   street:
     required: "Veuillez saisir votre adresse."
     max_length: "Votre adresse ne doit pas dépasser {{ limit }} caractères."

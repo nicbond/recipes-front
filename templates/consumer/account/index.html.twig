@@ -63,7 +63,6 @@
                                 {{ form_errors(identityForm) }}
 
                                 {# Field spacing, layout and margins #}
-                                {# Input appearance, borders, background and focus styles #}
                                 {{ form_row(identityForm.gender, {
                                     row_attr: {class: 'account-form__field'},
                                     attr: {class: 'account-form__control'},
@@ -147,49 +146,130 @@
                             </div>
                         </div>
 
-                        <span class="account-card__status">Bientôt disponible</span>
+                        {% if not editAddress %}
+                            <a href="{{ path('app_account', {edit: 'address'}) }}"
+                               class="account-card__status">
+                                Modifier
+                            </a>
+                        {% endif %}
                     </div>
 
-                    <div class="account-address">
-                        <div class="account-info">
-                            <span class="account-info__label">Adresse</span>
-                            <span class="account-info__value">À renseigner</span>
-                        </div>
+                    {% if editAddress %}
+                        <div class="account-address-form">
+                            <p class="account-info__hint">
+                                Modifiez votre adresse personnelle ci-dessous.
+                            </p>
 
-                        <div class="account-info">
-                            <span class="account-info__label">Complément d'adresse</span>
-                            <span class="account-info__value">À renseigner</span>
-                        </div>
+                            {{ form_start(addressForm, {
+                                action: path('app_account', {edit: 'address'}),
+                                attr: {class: 'account-form'},
+                            }) }}
 
-                        <div class="account-info-grid account-info-grid--address">
+                                {{ form_errors(addressForm) }}
+
+                                {{ form_row(addressForm.street, {
+                                    row_attr: {class: 'account-form__field'},
+                                    attr: {class: 'account-form__control'},
+                                }) }}
+
+                                {{ form_row(addressForm.complement, {
+                                    row_attr: {class: 'account-form__field'},
+                                    attr: {class: 'account-form__control'},
+                                }) }}
+
+                                {{ form_row(addressForm.postalCode, {
+                                    row_attr: {class: 'account-form__field'},
+                                    attr: {class: 'account-form__control'},
+                                }) }}
+
+                                {{ form_row(addressForm.city, {
+                                    row_attr: {class: 'account-form__field'},
+                                    attr: {class: 'account-form__control'},
+                                }) }}
+
+                                {{ form_row(addressForm.countryCode, {
+                                    row_attr: {class: 'account-form__field'},
+                                    attr: {class: 'account-form__control'},
+                                }) }}
+
+                                {{ form_row(addressForm.phoneNumber, {
+                                    row_attr: {class: 'account-form__field'},
+                                    attr: {class: 'account-form__control'},
+                                }) }}
+
+                                {{ form_row(addressForm.extraInformation, {
+                                    row_attr: {class: 'account-form__field'},
+                                    attr: {class: 'account-form__control'},
+                                }) }}
+
+                                <div class="account-form__actions">
+                                    <button type="submit" class="account-form__submit">
+                                        Enregistrer
+                                    </button>
+
+                                    <a href="{{ path('app_account') }}" class="account-form__cancel">
+                                        Annuler
+                                    </a>
+                                </div>
+
+                            {{ form_end(addressForm) }}
+                        </div>
+                    {% else %}
+                        <div class="account-address">
                             <div class="account-info">
-                                <span class="account-info__label">Code postal</span>
-                                <span class="account-info__value">À renseigner</span>
+                                <span class="account-info__label">Adresse</span>
+                                <span class="account-info__value">
+                                    {{ address.street ?: 'À renseigner' }}
+                                </span>
                             </div>
 
                             <div class="account-info">
-                                <span class="account-info__label">Ville</span>
-                                <span class="account-info__value">À renseigner</span>
+                                <span class="account-info__label">Complément d'adresse</span>
+                                <span class="account-info__value">
+                                    {{ address.complement ?: '-' }}
+                                </span>
                             </div>
-                        </div>
 
-                        <div class="account-info-grid account-info-grid--address">
+                            <div class="account-info-grid account-info-grid--address">
+                                <div class="account-info">
+                                    <span class="account-info__label">Code postal</span>
+                                    <span class="account-info__value">
+                                        {{ address.postalCode ?: 'À renseigner' }}
+                                    </span>
+                                </div>
+
+                                <div class="account-info">
+                                    <span class="account-info__label">Ville</span>
+                                    <span class="account-info__value">
+                                        {{ address.city ?: 'À renseigner' }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="account-info-grid account-info-grid--address">
+                                <div class="account-info">
+                                    <span class="account-info__label">Pays</span>
+                                    <span class="account-info__value">
+                                        {{ address.countryCode ?: 'À renseigner' }}
+                                    </span>
+                                </div>
+
+                                <div class="account-info">
+                                    <span class="account-info__label">Téléphone</span>
+                                    <span class="account-info__value">
+                                        {{ address.phoneNumber ?: 'À renseigner' }}
+                                    </span>
+                                </div>
+                            </div>
+
                             <div class="account-info">
-                                <span class="account-info__label">Pays</span>
-                                <span class="account-info__value">À renseigner</span>
-                            </div>
-
-                            <div class="account-info">
-                                <span class="account-info__label">Téléphone</span>
-                                <span class="account-info__value">À renseigner</span>
+                                <span class="account-info__label">Informations complémentaires</span>
+                                <span class="account-info__value">
+                                    {{ address.extraInformation ?: '-' }}
+                                </span>
                             </div>
                         </div>
-
-                        <div class="account-info">
-                            <span class="account-info__label">Informations complémentaires</span>
-                            <span class="account-info__value">À renseigner</span>
-                        </div>
-                    </div>
+                    {% endif %}
                 </section>
 
                 {# Informations de connexion #}

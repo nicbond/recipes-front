@@ -17,6 +17,11 @@ use Symfony\Contracts\HttpClient\Exception\TransportExceptionInterface;
 
 class RegistrationController extends AbstractController
 {
+    private const IDENTITY_FIELDS = [
+        'firstName' => 'firstname',
+        'lastName' => 'lastname',
+    ];
+
     #[Route('/inscription', name: 'app_consumer_registration', methods: ['GET', 'POST'])]
     public function register(Request $request, ApiService $apiService): Response
     {
@@ -135,43 +140,41 @@ class RegistrationController extends AbstractController
                 continue;
             }
 
-            $propertyPath = $violation['propertyPath'];
-            $message = $violation['message'];
-
-            if (str_starts_with($propertyPath, 'identity.')) {
-                $field = substr($propertyPath, strlen('identity.'));
-
-                if ($form->get('identity')->has($field)) {
-                    $form->get('identity')->get($field)->addError(
-                        new FormError($message),
-                    );
-
-                    continue;
-                }
-            }
-
-            if (str_starts_with($propertyPath, 'address.')) {
-                $field = substr($propertyPath, strlen('address.'));
-
-                if ($form->get('address')->has($field)) {
-                    $form->get('address')->get($field)->addError(
-                        new FormError($message),
-                    );
-
-                    continue;
-                }
-            }
-
-            if ($form->has($propertyPath)) {
-                $form->get($propertyPath)->addError(
-                    new FormError($message),
-                );
-
-                continue;
-            }
-
-            $form->addError(new FormError($message));
+            $this->findFormTarget($form, $violation['propertyPath'])
+                ->addError(new FormError($violation['message']));
         }
+    }
+
+    /**
+     * Finds the form (or sub-form) that should display the error of an API violation.
+     * Falls back to the root form when no field matches.
+     *
+     * @param FormInterface<mixed> $form
+     *
+     * @return FormInterface<mixed>
+     */
+    private function findFormTarget(FormInterface $form, string $propertyPath): FormInterface
+    {
+        if (str_starts_with($propertyPath, 'identity.')) {
+            $field = substr($propertyPath, strlen('identity.'));
+            $field = self::IDENTITY_FIELDS[$field] ?? $field;
+
+            return $form->get('identity')->has($field)
+                ? $form->get('identity')->get($field)
+                : $form;
+        }
+
+        if (str_starts_with($propertyPath, 'address.')) {
+            $field = substr($propertyPath, strlen('address.'));
+
+            return $form->get('address')->has($field)
+                ? $form->get('address')->get($field)
+                : $form;
+        }
+
+        return $form->has($propertyPath)
+            ? $form->get($propertyPath)
+            : $form;
     }
 
     /**
