@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Lien de confirmation invalide{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center p-4">
+
+                        <div class="mb-3">
+                            <i class="fa-solid fa-circle-exclamation fa-3x text-danger"
+                               aria-hidden="true"></i>
+                        </div>
+
+                        <h1 class="h3 mb-3">
+                            Lien invalide ou expiré
+                        </h1>
+
+                        <p>
+                            Ce lien de confirmation est invalide, incomplet,
+                            expiré ou a déjà été utilisé.
+                        </p>
+
+                        <p>
+                            Si vous souhaitez modifier à nouveau votre adresse
+                            e-mail, veuillez effectuer une nouvelle demande
+                            depuis votre espace personnel.
+                        </p>
+
+                        <a href="{{ path('app_login') }}"
+                           class="btn btn-primary mt-3">
+                            Me connecter
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

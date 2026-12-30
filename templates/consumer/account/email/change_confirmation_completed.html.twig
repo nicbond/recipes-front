@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Adresse e-mail modifiée{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center p-4">
+
+                        <div class="mb-3">
+                            <i class="fa-solid fa-circle-check fa-3x text-success"
+                               aria-hidden="true"></i>
+                        </div>
+
+                        <h1 class="h3 mb-3">
+                            Adresse e-mail modifiée !
+                        </h1>
+
+                        <p>
+                            Votre nouvelle adresse e-mail a bien été confirmée.
+                            Vous pouvez désormais l'utiliser pour vous connecter.
+                        </p>
+
+                        <a href="{{ path('app_login') }}"
+                           class="btn btn-primary mt-3">
+                            Me connecter
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

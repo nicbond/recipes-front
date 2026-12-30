@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Confirmation de votre adresse e-mail{% endblock %}
+
+{% block body %}
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center p-4">
+
+                        {% if isValidRequest %}
+                            <div class="mb-3">
+                                <i class="fa-solid fa-envelope-circle-check fa-3x text-primary"
+                                   aria-hidden="true"></i>
+                            </div>
+
+                            <h1 class="h3 mb-3">
+                                Confirmer votre nouvelle adresse e-mail
+                            </h1>
+
+                            <p>
+                                Vous avez demandé à modifier l'adresse e-mail associée
+                                à votre compte.
+                            </p>
+
+                            <p>
+                                Pour finaliser ce changement, veuillez confirmer
+                                votre demande en cliquant sur le bouton ci-dessous.
+                            </p>
+
+                            <form method="post"
+                                  action="{{ path('app_consumer_email_change_confirmation_submit') }}">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="{{ verificationData.id }}">
+
+                                <input type="hidden"
+                                       name="emailChangeToken"
+                                       value="{{ verificationData.emailChangeToken }}">
+
+                                <input type="hidden"
+                                       name="token"
+                                       value="{{ verificationData.token }}">
+
+                                <input type="hidden"
+                                       name="expires"
+                                       value="{{ verificationData.expires }}">
+
+                                <input type="hidden"
+                                       name="signature"
+                                       value="{{ verificationData.signature }}">
+
+                                <input type="hidden"
+                                       name="_csrf_token"
+                                       value="{{ csrf_token('confirm_email_change') }}">
+
+                                <button type="submit" class="btn btn-primary mt-3">
+                                    Confirmer mon changement d'adresse e-mail
+                                </button>
+                            </form>
+                        {% else %}
+                            <div class="mb-3">
+                                <i class="fa-solid fa-circle-exclamation fa-3x text-danger"
+                                   aria-hidden="true"></i>
+                            </div>
+
+                            <h1 class="h3 mb-3">
+                                Lien invalide ou incomplet
+                            </h1>
+
+                            <p>
+                                Ce lien de confirmation est invalide ou incomplet.
+                            </p>
+
+                            <a href="{{ path('app_login') }}"
+                               class="btn btn-primary mt-3">
+                                Me connecter
+                            </a>
+                        {% endif %}
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

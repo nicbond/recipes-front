@@ -1807,6 +1807,10 @@ nav.site-navbar button:focus-visible {
     gap: 30px;
 }
 
+.account-connection-grid--editing {
+    grid-template-columns: minmax(0, 1fr);
+}
+
 .account-connection-grid .account-info {
     padding: 20px;
     border: 1px solid var(--color-border);
@@ -2111,4 +2115,11 @@ nav.site-navbar button:focus-visible {
         justify-content: center;
         width: 100%;
     }
+}
+
+.account-info__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
 }

@@ -2,7 +2,7 @@
 
 Symfony 7.4 application providing the frontend interface for the Recipes project.
 
-This project is separated from the backend and communicates with it through HTTP API requests. It focuses on rendering the user interface, handling user authentication, managing the frontend session, and providing Consumer account management and verification.
+This project is separated from the backend and communicates with it through HTTP API requests. It focuses on rendering the user interface, handling user authentication, managing the frontend session, and providing Consumer account management, registration, and email verification.
 
 ## Features
 
@@ -12,11 +12,20 @@ This project is separated from the backend and communicates with it through HTTP
 * JWT-based authentication
 * Server-side session management
 * Consumer account profile consultation and identity updates
+* Consumer address consultation and updates
+* Consumer email address change with current password verification
+* Email change confirmation through a dedicated frontend page
+* Explicit user action required to confirm an email address change
+* Forwarding of signed email change confirmation requests to the backend API through HTTP POST
+* Redirection to dedicated success, invalid-link, and error pages after email change confirmation
+* Session closed after a confirmed email change, so that the user logs in again with the new address
+* Confirmation page served with `Referrer-Policy: no-referrer` and `Cache-Control: no-store`
+* Dedicated login messages for accounts that have not been activated or have been disabled
 * Redirection to the home page when an authenticated user visits the login page
 * Centralized session expiration handling when the JWT expires or the backend rejects an authenticated request with HTTP 401
 * Automatic redirection to the login page with a flash notification and restoration of the previous GET page after successful authentication
 * Role-based access control for protected frontend pages
-* CSRF protection for logout
+* CSRF protection for logout and email change confirmation
 * Consumer email verification through a dedicated frontend page
 * Explicit user action required to activate a Consumer account
 * Forwarding of signed verification requests to the backend API
@@ -29,6 +38,8 @@ This project is separated from the backend and communicates with it through HTTP
 * PHP 8.4
 * Symfony 7.4
 * Twig
+* Bootstrap 5 (CDN)
+* Font Awesome 7 (CDN)
 * Symfony Security
 * Symfony Forms
 * Symfony HttpClient
@@ -71,7 +82,7 @@ API_BACK_PUBLIC_HOST=localhost:8088
 
 `API_BACK_URL` must use an address reachable from inside the frontend PHP container. In the local Docker environment, the backend is reached through its Docker container hostname.
 
-`API_BACK_PUBLIC_HOST` must match the backend host used to generate signed Consumer verification URLs. It is used specifically when forwarding the Consumer activation request to the backend.
+`API_BACK_PUBLIC_HOST` must match the backend host used to generate signed verification URLs. It is forwarded through the `Host` header when submitting Consumer account activation and email change confirmation requests to the backend.
 
 The backend's `DEFAULT_URI` is configured separately in the backend project and must match the canonical URL used to generate signed verification links.
 

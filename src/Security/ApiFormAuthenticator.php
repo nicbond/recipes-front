@@ -31,6 +31,11 @@ final class ApiFormAuthenticator extends AbstractAuthenticator
     private const MESSAGE_BAD_CREDENTIALS = 'Adresse e-mail ou mot de passe incorrect.';
     private const MESSAGE_UNAVAILABLE = 'Le service d’authentification est momentanément indisponible.';
     private const MESSAGE_PROFILE_UNAVAILABLE = 'Impossible de récupérer votre profil utilisateur.';
+    private const MESSAGE_ACCOUNT_NOT_ACTIVATED = 'Votre compte n\'est pas encore actif. Cliquez sur le lien reçu par e-mail pour finaliser votre inscription.';
+    private const MESSAGE_ACCOUNT_DISABLED = 'Votre compte est désactivé. Veuillez nous contacter pour plus d’informations.';
+
+    private const ERROR_ACCOUNT_NOT_ACTIVATED = 'ACCOUNT_NOT_ACTIVATED';
+    private const ERROR_ACCOUNT_DISABLED = 'ACCOUNT_DISABLED';
 
     public function __construct(
         private UrlGeneratorInterface $urlGenerator,
@@ -133,8 +138,13 @@ final class ApiFormAuthenticator extends AbstractAuthenticator
         $response = $this->apiService->postLogin($email, $password);
         $statusCode = $response->getStatusCode();
 
-        if (Response::HTTP_UNAUTHORIZED === $statusCode || Response::HTTP_UNPROCESSABLE_ENTITY === $statusCode) {
-            throw new CustomUserMessageAuthenticationException(self::MESSAGE_BAD_CREDENTIALS);
+        if (Response::HTTP_UNAUTHORIZED === $statusCode) {
+            // The API only reports the status of an account once the password has been verified.
+            $errorCode = $response->toArray(false)['error_code'] ?? null;
+
+            throw new CustomUserMessageAuthenticationException(match ($errorCode) {
+                self::ERROR_ACCOUNT_NOT_ACTIVATED => self::MESSAGE_ACCOUNT_NOT_ACTIVATED, self::ERROR_ACCOUNT_DISABLED => self::MESSAGE_ACCOUNT_DISABLED, default => self::MESSAGE_BAD_CREDENTIALS,
+            });
         }
 
         if (Response::HTTP_OK !== $statusCode) {

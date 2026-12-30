@@ -14,3 +14,5 @@ form:
     country: "Pays"
     phone_number: "Téléphone"
     extra_information: "Informations complémentaires"
+    new_email: "Nouvelle adresse e-mail"
+    current_password: "Mot de passe actuel"

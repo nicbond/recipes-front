@@ -1,7 +1,11 @@
-<div class="flash-container text-center mb-4">
-    {% for type, messages in app.flashes %}
-        <div class="alert alert-{{ type }} mb-0 m-0">
-            {{ messages|join('. ') }}
-        </div>
-    {% endfor %}
-</div>
+{% set flashes = app.flashes %}
+
+{% if flashes|length > 0 %}
+    <div class="flash-container text-center mb-4">
+        {% for type, messages in flashes %}
+            <div class="alert alert-{{ type }} mb-0 m-0" role="{{ type in ['danger', 'warning'] ? 'alert' : 'status' }}">
+                {{ messages|join('. ') }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}

@@ -43,7 +43,8 @@
 
                         {% if not editIdentity %}
                             <a href="{{ path('app_account', {edit: 'identity'}) }}"
-                               class="account-card__status">
+                               class="account-card__status"
+                               aria-label="Modifier mes informations personnelles">
                                 Modifier
                             </a>
                         {% endif %}
@@ -148,7 +149,8 @@
 
                         {% if not editAddress %}
                             <a href="{{ path('app_account', {edit: 'address'}) }}"
-                               class="account-card__status">
+                               class="account-card__status"
+                               aria-label="Modifier mon adresse personnelle">
                                 Modifier
                             </a>
                         {% endif %}
@@ -277,7 +279,6 @@
                     <div class="account-card__header">
                         <div class="account-card__heading">
                             <span class="account-card__icon account-card__icon--yellow" aria-hidden="true">♧</span>
-
                             <div>
                                 <span class="account-card__eyebrow">VOTRE SÉCURITÉ</span>
                                 <h2 id="account-connection-title">Informations de connexion</h2>
@@ -285,18 +286,73 @@
                         </div>
                     </div>
 
-                    <div class="account-connection-grid">
+                    <div class="account-connection-grid{{ editEmail ? ' account-connection-grid--editing' : '' }}">
                         <div class="account-info">
-                            <span class="account-info__label">Adresse e-mail</span>
-                            <span class="account-info__value">Votre adresse e-mail</span>
-                            <span class="account-info__hint">Utilisée pour vous connecter à votre compte.</span>
+                            <div class="account-info__header">
+                                <span class="account-info__label">Adresse e-mail</span>
+
+                                {% if not editEmail %}
+                                    <a href="{{ path('app_account', {edit: 'email'}) }}"
+                                       class="account-card__status"
+                                       aria-label="Modifier mon adresse e-mail">
+                                        Modifier
+                                    </a>
+                                {% endif %}
+                            </div>
+
+                            {% if editEmail %}
+                                <div class="account-email-form">
+                                    <p class="account-info__hint">Adresse actuelle : {{ currentEmail }}</p>
+
+                                    <p class="account-info__hint">
+                                        Saisissez votre nouvelle adresse e-mail.
+                                        Un lien de confirmation vous sera envoyé.
+                                    </p>
+
+                                    {{ form_start(emailChangeForm, {
+                                        action: path('app_account', {edit: 'email'}),
+                                        attr: {class: 'account-form'},
+                                    }) }}
+                                        {{ form_errors(emailChangeForm) }}
+
+                                        {{ form_row(emailChangeForm.newEmail, {
+                                            row_attr: {class: 'account-form__field'},
+                                            attr: {class: 'account-form__control'},
+                                        }) }}
+
+                                        {{ form_row(emailChangeForm.currentPassword, {
+                                            row_attr: {class: 'account-form__field'},
+                                            attr: {class: 'account-form__control'},
+                                        }) }}
+
+                                        <div class="account-form__actions">
+                                            <button type="submit" class="account-form__submit">
+                                                Envoyer la demande
+                                            </button>
+
+                                            <a href="{{ path('app_account') }}" class="account-form__cancel">
+                                                Annuler
+                                            </a>
+                                        </div>
+                                    {{ form_end(emailChangeForm) }}
+                                </div>
+                            {% else %}
+                                <span class="account-info__value">{{ currentEmail }}</span>
+                                <span class="account-info__hint">
+                                    Utilisée pour vous connecter à votre compte.
+                                </span>
+                            {% endif %}
                         </div>
 
-                        <div class="account-info">
-                            <span class="account-info__label">Mot de passe</span>
-                            <span class="account-info__value account-info__password">••••••••••••</span>
-                            <span class="account-info__hint">Protégez votre compte avec un mot de passe sécurisé.</span>
-                        </div>
+                        {% if not editEmail %}
+                            <div class="account-info">
+                                <span class="account-info__label">Mot de passe</span>
+                                <span class="account-info__value account-info__password">••••••••••••</span>
+                                <span class="account-info__hint">
+                                    Protégez votre compte avec un mot de passe sécurisé.
+                                </span>
+                            </div>
+                        {% endif %}
                     </div>
                 </section>
 
